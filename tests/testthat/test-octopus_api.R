@@ -29,5 +29,5 @@ test_that("API returns parsed results", {
   resp <- octopus_api("v1/products/")
   expect_s3_class(resp, "octopus_api")
   expect_identical(resp$content$results, tibble::tibble(code = "TEST"))
-  expect_null(resp$content$next)
+  expect_null(resp$content[["next"]])
 })
