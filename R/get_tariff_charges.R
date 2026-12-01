@@ -26,14 +26,20 @@
 get_tariff_charges <- function(
   product_code,
   tariff_code,
-  charge_type = c("standard-unit-rates", "standing-charges",
-                  "day-unit-rates", "night-unit-rates"),
+  charge_type = c(
+    "standard-unit-rates",
+    "standing-charges",
+    "day-unit-rates",
+    "night-unit-rates"
+  ),
   period_from = NULL,
   period_to = NULL,
   page_size = 100L
 ) {
   valid_code <- function(x) {
-    is.character(x) && length(x) == 1L && !is.na(x) &&
+    is.character(x) &&
+      length(x) == 1L &&
+      !is.na(x) &&
       grepl("^[A-Za-z0-9_-]+$", x)
   }
   if (!valid_code(product_code)) {
@@ -44,8 +50,12 @@ get_tariff_charges <- function(
   }
   charge_type <- match.arg(charge_type)
   fuel <- if (startsWith(tariff_code, "E-")) "electricity" else "gas"
-  if (fuel == "gas" && charge_type %in% c("day-unit-rates", "night-unit-rates")) {
-    cli::cli_abort("Day and night unit rates are only available for electricity.")
+  if (
+    fuel == "gas" && charge_type %in% c("day-unit-rates", "night-unit-rates")
+  ) {
+    cli::cli_abort(
+      "Day and night unit rates are only available for electricity."
+    )
   }
   if (!is.null(period_to) && is.null(period_from)) {
     cli::cli_abort("Supply {.arg period_from} when using {.arg period_to}.")
@@ -59,19 +69,32 @@ get_tariff_charges <- function(
     }
   }
   if (
-    !is.numeric(page_size) || length(page_size) != 1L ||
-      is.na(page_size) || page_size < 1 || page_size > 100 ||
+    !is.numeric(page_size) ||
+      length(page_size) != 1L ||
+      is.na(page_size) ||
+      page_size < 1 ||
+      page_size > 100 ||
       page_size != floor(page_size)
   ) {
     cli::cli_abort("{.arg page_size} must be an integer from 1 to 100.")
   }
 
   path <- paste0(
-    "/v1/products/", product_code, "/", fuel, "-tariffs/", tariff_code,
-    "/", charge_type, "/"
+    "/v1/products/",
+    product_code,
+    "/",
+    fuel,
+    "-tariffs/",
+    tariff_code,
+    "/",
+    charge_type,
+    "/"
   )
-  query <- list(period_from = period_from, period_to = period_to,
-                page_size = page_size)
+  query <- list(
+    period_from = period_from,
+    period_to = period_to,
+    page_size = page_size
+  )
   pages <- list()
   page <- 1L
 
