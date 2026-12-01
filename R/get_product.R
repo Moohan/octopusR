@@ -16,14 +16,18 @@
 #' }
 get_product <- function(product_code, tariffs_active_at = NULL) {
   if (
-    !is.character(product_code) || length(product_code) != 1L ||
-      is.na(product_code) || !grepl("^[A-Za-z0-9_-]+$", product_code)
+    !is.character(product_code) ||
+      length(product_code) != 1L ||
+      is.na(product_code) ||
+      !grepl("^[A-Za-z0-9_-]+$", product_code)
   ) {
     cli::cli_abort("{.arg product_code} must be a single valid product code.")
   }
   if (!is.null(tariffs_active_at)) {
     if (length(tariffs_active_at) != 1L || is.na(tariffs_active_at)) {
-      cli::cli_abort("{.arg tariffs_active_at} must be a single date or datetime.")
+      cli::cli_abort(
+        "{.arg tariffs_active_at} must be a single date or datetime."
+      )
     }
     check_datetime_format(tariffs_active_at)
   }
