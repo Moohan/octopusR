@@ -1,5 +1,3 @@
-skip_if_offline(host = "api.octopus.energy")
-
 test_that("combine_consumption handles missing data gracefully", {
   # Mock get_consumption to throw error for both calls to ensure
   # the final stop()
