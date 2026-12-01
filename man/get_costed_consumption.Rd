@@ -18,13 +18,25 @@ get_costed_consumption(
 }
 \arguments{
 \item{product_code}{A product code.}
+
 \item{tariff_code}{A single-register electricity tariff code (E-1R-).}
+
 \item{period_from, period_to}{Required ISO 8601 bounds for consumption.}
-\item{mpan_mprn}{The electricity meter-point's MPAN or gas meter-point's MPRN.}
+
+\item{mpan_mprn}{The electricity meter-point's MPAN or gas meter-point’s
+MPRN.}
+
 \item{serial_number}{The meter's serial number.}
-\item{direction}{For electricity meters, specify "import", "export", or NULL (default).}
-\item{api_key}{Your API key.}
-\item{payment_method}{Optional API payment method, e.g. "DIRECT_DEBIT". Rates without a specific payment method are also retained.}
+
+\item{direction}{For electricity meters, specify "import", "export", or NULL
+(default). When NULL, uses the legacy single MPAN storage.}
+
+\item{api_key}{Your API key. If you are an Octopus Energy customer,
+you can generate an API key on the
+\href{https://octopus.energy/dashboard/developer/}{developer dashboard}.}
+
+\item{payment_method}{Optional API payment method, e.g. "DIRECT_DEBIT".
+Rates without a specific payment method are also retained.}
 }
 \value{
 A tibble as returned by \code{\link[=cost_consumption]{cost_consumption()}}.

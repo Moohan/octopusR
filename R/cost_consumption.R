@@ -29,26 +29,33 @@
 cost_consumption <- function(consumption, rates, payment_method = NULL) {
   required <- c("consumption", "interval_start", "interval_end")
   if (!is.data.frame(consumption) || !all(required %in% names(consumption))) {
-    cli::cli_abort("Consumption must contain consumption, interval_start and interval_end.")
+    cli::cli_abort(
+      "Consumption must contain consumption, interval_start and interval_end."
+    )
   }
   required <- c("value_inc_vat", "valid_from", "valid_to")
   if (!is.data.frame(rates) || !all(required %in% names(rates))) {
     cli::cli_abort("Rates must contain value_inc_vat, valid_from and valid_to.")
   }
-  if (!is.numeric(consumption$consumption) || !is.numeric(rates$value_inc_vat)) {
+  if (
+    !is.numeric(consumption$consumption) || !is.numeric(rates$value_inc_vat)
+  ) {
     cli::cli_abort("Consumption and unit rates must be numeric.")
   }
   if (!is.null(payment_method)) {
     if (
-      !is.character(payment_method) || length(payment_method) != 1L ||
-        is.na(payment_method) || !nzchar(payment_method) ||
+      !is.character(payment_method) ||
+        length(payment_method) != 1L ||
+        is.na(payment_method) ||
+        !nzchar(payment_method) ||
         !"payment_method" %in% names(rates)
     ) {
       cli::cli_abort("Supply a single payment method present in the rate data.")
     }
     rates <- rates[
       is.na(rates$payment_method) | rates$payment_method == payment_method,
-      , drop = FALSE
+      ,
+      drop = FALSE
     ]
   }
 
@@ -62,19 +69,25 @@ cost_consumption <- function(consumption, rates, payment_method = NULL) {
   valid_to <- cost_timestamp(rates$valid_to)
   valid_to[is.na(rates$valid_to)] <- Inf
   if (
-    anyNA(valid_from) || anyNA(valid_to) || any(valid_to <= valid_from) ||
+    anyNA(valid_from) ||
+      anyNA(valid_to) ||
+      any(valid_to <= valid_from) ||
       any(!is.finite(rates$value_inc_vat))
   ) {
     cli::cli_abort("Rates must have valid bounds and finite unit prices.")
   }
 
   rate_data <- unique(data.frame(
-    from = valid_from, to = valid_to, price = rates$value_inc_vat
+    from = valid_from,
+    to = valid_to,
+    price = rates$value_inc_vat
   ))
   rate_data <- rate_data[order(rate_data$from), , drop = FALSE]
   n <- nrow(rate_data)
   if (n > 1L && any(rate_data$from[-1L] < rate_data$to[-n])) {
-    cli::cli_abort("Tariff rates overlap; select a single payment method and tariff.")
+    cli::cli_abort(
+      "Tariff rates overlap; select a single payment method and tariff."
+    )
   }
 
   prices <- rep(NA_real_, nrow(consumption))
@@ -85,7 +98,9 @@ cost_consumption <- function(consumption, rates, payment_method = NULL) {
     prices[matched] <- rate_data$price[index[matched]]
   }
   if (anyNA(prices)) {
-    cli::cli_warn("{sum(is.na(prices))} consumption interval(s) have no matching full-interval rate.")
+    cli::cli_warn(
+      "{sum(is.na(prices))} consumption interval(s) have no matching full-interval rate."
+    )
   }
 
   consumption <- tibble::as_tibble(consumption)
@@ -144,8 +159,10 @@ get_costed_consumption <- function(
   payment_method = NULL
 ) {
   if (
-    !is.character(tariff_code) || length(tariff_code) != 1L ||
-      is.na(tariff_code) || !startsWith(tariff_code, "E-1R-")
+    !is.character(tariff_code) ||
+      length(tariff_code) != 1L ||
+      is.na(tariff_code) ||
+      !startsWith(tariff_code, "E-1R-")
   ) {
     cli::cli_abort("Supply a single-register electricity tariff code (E-1R-).")
   }
@@ -164,8 +181,10 @@ get_costed_consumption <- function(
   )
   if (nrow(consumption) == 0L) {
     return(tibble::tibble(
-      consumption = numeric(), interval_start = character(),
-      interval_end = character(), unit_rate_inc_vat = numeric(),
+      consumption = numeric(),
+      interval_start = character(),
+      interval_end = character(),
+      unit_rate_inc_vat = numeric(),
       cost_gbp = numeric()
     ))
   }
@@ -177,11 +196,15 @@ get_costed_consumption <- function(
     cli::cli_abort("Unable to parse the returned consumption intervals.")
   }
   utc <- function(x) {
-    format(as.POSIXct(x, origin = "1970-01-01", tz = "UTC"),
-           "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+    format(
+      as.POSIXct(x, origin = "1970-01-01", tz = "UTC"),
+      "%Y-%m-%dT%H:%M:%SZ",
+      tz = "UTC"
+    )
   }
   rates <- get_tariff_charges(
-    product_code, tariff_code,
+    product_code,
+    tariff_code,
     period_from = utc(min(starts)),
     period_to = utc(max(ends))
   )

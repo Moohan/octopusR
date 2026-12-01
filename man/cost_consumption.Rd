@@ -9,8 +9,10 @@ cost_consumption(consumption, rates, payment_method = NULL)
 \arguments{
 \item{consumption}{Data frame with consumption, interval_start and
 interval_end columns, e.g. from get_consumption(group_by = NULL).}
+
 \item{rates}{Data frame with value_inc_vat, valid_from and valid_to
 columns, e.g. from get_tariff_charges(). NA valid_to means ongoing.}
+
 \item{payment_method}{Optional API payment method, e.g. "DIRECT_DEBIT".
 Rates without a specific payment method are also retained.}
 }
