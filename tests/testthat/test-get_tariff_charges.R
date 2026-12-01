@@ -10,9 +10,9 @@ test_that("Tariff charges fetch all pages and retain their order", {
       expect_identical(query$period_from, "2025-01-01")
       expect_identical(query$page_size, 1L)
       if (calls == 1L) {
-        expect_null(query$page)
+        expect_null(query[["page"]])
       } else {
-        expect_identical(query$page, 2L)
+        expect_identical(query[["page"]], 2L)
       }
       list(
         content = list(
@@ -83,7 +83,7 @@ test_that("Tariff inputs are validated", {
 test_that("Later page errors are not silently dropped", {
   local_mocked_bindings(
     octopus_api = function(path, query) {
-      if (!is.null(query$page)) {
+      if (!is.null(query[["page"]])) {
         stop("request failed")
       }
       list(
