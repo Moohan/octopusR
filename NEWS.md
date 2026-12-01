@@ -1,5 +1,7 @@
 # octopusR (development version)
 
+* Added `get_tariff_charges()` for paginated unit rates and standing charges (#10).
+
 # octopusR 1.0.1
 
 * Fixed a bug where date-times with a time zone offset would not parse (#19)
