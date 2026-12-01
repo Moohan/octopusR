@@ -16,7 +16,6 @@ a character of the meter-points GSP.
 This endpoint can be used to get the GSP
 of a given meter-point.
 }
-
 \examples{
 \dontrun{
 get_meter_gsp(mpan = "1234567890123")

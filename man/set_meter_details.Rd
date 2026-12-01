@@ -31,7 +31,6 @@ No return value, called for side effects.
 Store your meter details in environment variables for the
 session. To find your meter details, check your \href{https://octopus.energy/dashboard/developer/}{Octopus Energy dashboard}.
 }
-
 \examples{
 \dontrun{
 set_meter_details("electricity")

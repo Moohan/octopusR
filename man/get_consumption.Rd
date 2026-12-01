@@ -91,7 +91,6 @@ unparsed, as characters.
 For the fastest data aggregation, it is recommended to have either
 the \pkg{data.table} or \pkg{vctrs} packages installed.
 }
-
 \examples{
 \dontrun{
 get_consumption("electricity", period_from = "2025-01-01", group_by = NULL)
