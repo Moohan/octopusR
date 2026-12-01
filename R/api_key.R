@@ -11,6 +11,10 @@
 #' @return No return value, called for side effects.
 #'
 #' @export
+#' @examples
+#' \dontrun{
+#' set_api_key()
+#' }
 set_api_key <- function(api_key = NULL) {
   if (missing(api_key)) {
     api_key <- askpass::askpass("Please enter your API key")

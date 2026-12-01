@@ -47,3 +47,9 @@ Combine consumption data from import and export meters into a
 single tibble with separate columns for import and export consumption.
 This is useful for users with solar panels or other export generation.
 }
+
+\examples{
+\dontrun{
+combine_consumption(period_from = "2025-01-01", group_by = NULL)
+}
+}

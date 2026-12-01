@@ -15,6 +15,10 @@
 #' @return No return value, called for side effects.
 #'
 #' @export
+#' @examples
+#' \dontrun{
+#' set_meter_details("electricity")
+#' }
 set_meter_details <- function(
   meter_type = c("electricity", "gas"),
   mpan_mprn = NULL,
@@ -212,6 +216,10 @@ testing_meter <- function(
 #' @return a [tibble][tibble::tibble-package] with import_consumption,
 #' export_consumption, and net_consumption columns
 #' @export
+#' @examples
+#' \dontrun{
+#' combine_consumption(period_from = "2025-01-01", group_by = NULL)
+#' }
 combine_consumption <- function(
   import_mpan = NULL,
   import_serial = NULL,
