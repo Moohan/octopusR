@@ -16,11 +16,15 @@ get_tariff_charges(
 }
 \arguments{
 \item{product_code}{A product code, as returned by get_products().}
+
 \item{tariff_code}{A regional tariff code, starting with E- or G-.}
+
 \item{charge_type}{Which charge endpoint to query.}
+
 \item{period_from, period_to}{Optional ISO 8601 dates or datetimes bounding
 the requested period. Supply period_from if supplying period_to.
 Use explicit UTC offsets to avoid ambiguity around clock changes.}
+
 \item{page_size}{Number of records requested per page (1 to 100).}
 }
 \value{

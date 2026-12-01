@@ -1,5 +1,7 @@
 # octopusR (development version)
 
+* Added `cost_consumption()` and `get_costed_consumption()` for estimated interval costs (#24).
+
 * Added `get_tariff_charges()` for paginated unit rates and standing charges (#10).
 
 # octopusR 1.0.1

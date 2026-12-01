@@ -24,7 +24,10 @@ test_that("Authenticated product requests use the supplied key", {
       list(content = list(results = tibble::tibble()))
     }
   )
-  expect_s3_class(get_products(authenticate = TRUE, api_key = "dummy"), "tbl_df")
+  expect_s3_class(
+    get_products(authenticate = TRUE, api_key = "dummy"),
+    "tbl_df"
+  )
 })
 
 test_that("Product filters are validated", {
