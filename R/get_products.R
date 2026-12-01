@@ -21,7 +21,9 @@
 #' @export
 #'
 #' @examples
+#' \dontrun{
 #' get_products(is_green = TRUE)
+#' }
 get_products <- function(
   is_variable = NULL,
   is_green = NULL,
