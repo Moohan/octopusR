@@ -80,20 +80,9 @@ data about your energy usage:
 ``` r
 # Get data about your energy usage
 energy_usage <- get_consumption(meter_type = "elec")
-#> ℹ Returning 100 rows only as a date range wasn't provided.
-#> ✔ Specify a date range with `period_to` and `period_from`.
 
 # View the data
 head(energy_usage)
-#> # A tibble: 6 × 3
-#>   consumption interval_start            interval_end             
-#>         <dbl> <chr>                     <chr>                    
-#> 1       2.16  2026-09-30T00:00:00+01:00 2026-09-30T01:00:00+01:00
-#> 2       0.947 2026-09-29T23:00:00+01:00 2026-09-30T00:00:00+01:00
-#> 3       0.024 2026-09-29T22:00:00+01:00 2026-09-29T23:00:00+01:00
-#> 4       0.024 2026-09-29T21:00:00+01:00 2026-09-29T22:00:00+01:00
-#> 5       0.134 2026-09-29T20:00:00+01:00 2026-09-29T21:00:00+01:00
-#> 6       8.35  2026-09-29T19:00:00+01:00 2026-09-29T20:00:00+01:00
 ```
 
 For more information and examples, see the [package
