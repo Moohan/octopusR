@@ -1,4 +1,4 @@
 # License
 
-    YEAR: 2022
-    COPYRIGHT HOLDER: James McMahon
+    YEAR: 2026
+    COPYRIGHT HOLDER: James Hayes
