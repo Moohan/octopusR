@@ -14,7 +14,7 @@
     "name": "R",
     "url": "https://r-project.org"
   },
-  "runtimePlatform": "R version 4.6.1 (2026-06-24)",
+  "runtimePlatform": "R version 4.6.2 (2026-10-29)",
   "provider": {
     "@id": "https://cran.r-project.org",
     "@type": "Organization",
@@ -220,7 +220,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "57.1KB",
+  "fileSize": "57.018KB",
   "releaseNotes": "https://github.com/Moohan/octopusR/blob/main/NEWS.md",
   "readme": "https://github.com/Moohan/octopusR/blob/main/README.md",
   "contIntegration": ["https://github.com/Moohan/octopusR/actions/workflows/R-CMD-check.yaml", "https://app.codecov.io/gh/Moohan/octopusR?branch=main", "https://github.com/Moohan/octopusR/actions?query=workflow%3Apkgcheck"],
