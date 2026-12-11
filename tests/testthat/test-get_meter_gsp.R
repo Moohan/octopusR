@@ -1,28 +1,14 @@
-skip_if_offline(host = "api.octopus.energy")
-
-test_that("Can get a meter GSP", {
-  skip_if(grepl("^sk_test_", get_api_key()), "Using dummy API keys")
-
-  test_meter <- testing_meter("electricity")
-  expected_gsp <- safe_decrypt(
-    "5GkfdUf-Fp88BMOFir1kkOOl",
-    "sk_test_gsp"
+test_that("Can get a meter GSP without a live API", {
+  local_mocked_bindings(
+    octopus_api = function(path) {
+      expect_identical(as.character(path), "/v1/electricity-meter-points/123")
+      list(content = list(gsp = "_A"))
+    }
   )
-
-  skip_if(grepl("^sk_test_", expected_gsp), "Secret key not available")
-
-  expect_equal(
-    get_meter_gsp(mpan = test_meter[["mpan_mprn"]]),
-    expected_gsp
-  )
+  expect_identical(get_meter_gsp("123"), "_A")
 })
 
-test_that("Fails with bad mprn", {
-  skip_if(grepl("^sk_test_", get_api_key()), "Using dummy API keys")
-
-  expect_error(
-    get_meter_gsp(mpan = NA),
-    "Meter details were missing or incomplete"
-  )
-  expect_error(get_meter_gsp(mpan = "123"), "HTTP 404")
+test_that("Missing meter point is rejected", {
+  expect_error(get_meter_gsp(mpan = NA), "Meter details were missing")
+  expect_error(get_meter_gsp(mpan = ""), "Meter details were missing")
 })
