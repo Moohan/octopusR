@@ -19,3 +19,8 @@ Set the Octopus API key to use. This will be stored as an
 environment variable. You should add \verb{OCTOPUSR_API_KEY = <api_key>} to your
 \code{.Renviron} otherwise you will have to call this function every session.
 }
+\examples{
+\dontrun{
+set_api_key()
+}
+}

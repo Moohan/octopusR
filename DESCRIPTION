@@ -26,13 +26,17 @@ Suggests:
     covr,
     data.table,
     jsonlite,
+    knitr,
     lubridate (>= 0.2.1),
     mockery,
+    rmarkdown,
     spelling,
-    testthat (>= 3.0.0),
+    testthat (>= 3.2.0),
     vctrs
+VignetteBuilder: 
+    knitr
 Config/roxygen2/markdown: true
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Config/testthat/start-first: get_consumption

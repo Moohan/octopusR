@@ -1,0 +1,64 @@
+---
+title: "Getting started with octopusR"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with octopusR}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+octopusR provides access to the Octopus Energy REST API. This vignette
+uses illustrative calls and can be built without network access or
+personal credentials.
+
+## Authentication
+
+Obtain your API key from the Octopus Energy developer dashboard. Store it
+in your local .Renviron file as OCTOPUSR_API_KEY, or enter it interactively.
+Never commit your key to version control.
+
+```{r, eval=FALSE}
+library(octopusR)
+set_api_key()
+```
+
+## Public products
+
+You do not need an API key to retrieve public energy products.
+
+```{r, eval=FALSE}
+get_products(is_green = TRUE)
+```
+
+## Meter readings
+
+Set your meter point and serial number interactively or pass them directly
+to get_consumption(). Import and export electricity meters can be stored
+separately using the direction argument.
+
+```{r, eval=FALSE}
+set_meter_details("electricity", direction = "import")
+readings <- get_consumption(
+  "electricity",
+  direction = "import",
+  period_from = "2025-01-01T00:00:00Z",
+  period_to = "2025-01-02T00:00:00Z",
+  group_by = NULL
+)
+head(readings)
+```
+
+Supply group_by = NULL for half-hourly readings. Electricity consumption
+is in kWh; gas readings may be in kWh or cubic metres depending on the meter.
+When comparing dates, use explicit time zone offsets, particularly around
+daylight saving transitions.
+
+To combine import and export readings, store both meters and call:
+
+```{r, eval=FALSE}
+combine_consumption(
+  period_from = "2025-01-01T00:00:00Z",
+  period_to = "2025-01-02T00:00:00Z",
+  group_by = NULL
+)
+```
