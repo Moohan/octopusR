@@ -218,7 +218,14 @@ testing_meter <- function(
 #' @export
 #' @examples
 #' \dontrun{
-#' combine_consumption(period_from = "2025-01-01", group_by = NULL)
+#' combine_consumption(
+#'   import_mpan = "YOUR_IMPORT_MPAN",
+#'   import_serial = "YOUR_IMPORT_SERIAL",
+#'   export_mpan = "YOUR_EXPORT_MPAN",
+#'   export_serial = "YOUR_EXPORT_SERIAL",
+#'   period_from = "2025-01-01",
+#'   group_by = NULL
+#' )
 #' }
 combine_consumption <- function(
   import_mpan = NULL,
