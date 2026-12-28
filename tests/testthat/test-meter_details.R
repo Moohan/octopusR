@@ -1,5 +1,3 @@
-skip_if_offline(host = "api.octopus.energy")
-
 test_that("set_meter_details works with direction parameter", {
   # Test setting import meter details
   expect_no_error(

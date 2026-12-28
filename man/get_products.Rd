@@ -47,5 +47,7 @@ authenticated organisations will also see products available to
 their organisation.
 }
 \examples{
+\dontrun{
 get_products(is_green = TRUE)
+}
 }

@@ -7,6 +7,10 @@
 #'
 #' @return a character of the meter-points GSP.
 #' @export
+#' @examples
+#' \dontrun{
+#' get_meter_gsp(mpan = "1234567890123")
+#' }
 get_meter_gsp <- function(mpan = NULL) {
   if (is.null(mpan)) {
     # If mpan is NULL, we explicitly attempt to fetch electricity meter details.

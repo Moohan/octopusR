@@ -67,19 +67,7 @@ set_meter_details(meter_type = "gas")
 
 You can use the other functions in the package to interact with the API. For example, you can use the `get_consumption()` function to retrieve data about your energy usage:
 
-```{r setup, include=FALSE}
-library(octopusR)
-
-set_api_key(api_key = octopusR:::testing_key())
-
-set_meter_details(
-  meter_type = "electricity",
-  mpan_mprn = octopusR:::testing_meter("electricity")[["mpan_mprn"]],
-  serial_number = octopusR:::testing_meter("electricity")[["serial_number"]]
-)
-```
-
-```{r get_consumption}
+```r
 # Get data about your energy usage
 energy_usage <- get_consumption(meter_type = "elec")
 
